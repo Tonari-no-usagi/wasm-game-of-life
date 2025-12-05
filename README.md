@@ -1,84 +1,47 @@
-<div align="center">
+# Conway's Game of Life (Rust + WebAssembly)
 
-  <h1><code>wasm-pack-template</code></h1>
+RustとWebAssembly (wasm-pack) を使用して実装された、対話型のコンウェイのライフゲームです。
+An interactive implementation of Conway's Game of Life using Rust and WebAssembly (wasm-pack).
 
-  <strong>A template for kick starting a Rust and WebAssembly project using <a href="https://github.com/rustwasm/wasm-pack">wasm-pack</a>.</strong>
+## 🎮 Features (特徴)
 
-  <p>
-    <a href="https://travis-ci.org/rustwasm/wasm-pack-template"><img src="https://img.shields.io/travis/rustwasm/wasm-pack-template.svg?style=flat-square" alt="Build Status" /></a>
-  </p>
+*   **Rust & Wasm Powered**: ゲームロジックをRustで記述し、WebAssemblyとして実行することで高速な計算を実現。
+    *   Core logic written in Rust, running as WebAssembly for high performance.
+*   **Direct Memory Access**: Rustの線形メモリにJavaScriptから直接アクセスして描画。
+    *   Rendering by directly accessing WebAssembly linear memory from JavaScript.
+*   **Interactive Controls**:
+    *   ⏯ **Play/Pause**: アニメーションの一時停止と再開。
+    *   🖱️ **Click to Toggle**: 盤面をクリックしてセルの生死を切り替え。
+*   **Modern UI**: 目に優しいダークモードデザイン。
+    *   Dark mode design.
 
-  <h3>
-    <a href="https://rustwasm.github.io/docs/wasm-pack/tutorials/npm-browser-packages/index.html">Tutorial</a>
-    <span> | </span>
-    <a href="https://discordapp.com/channels/442252698964721669/443151097398296587">Chat</a>
-  </h3>
+## 🛠️ Prerequisites (事前準備)
 
-  <sub>Built with 🦀🕸 by <a href="https://rustwasm.github.io/">The Rust and WebAssembly Working Group</a></sub>
-</div>
+*   **Rust**: `cargo`
+*   **wasm-pack**: `cargo install wasm-pack`
+*   **Node.js & npm**
 
-## About
+## 🚀 How to Run (実行方法)
 
-[**📚 Read this template tutorial! 📚**][template-docs]
+1.  **Build the WebAssembly part (Wasmのビルド)**
+    ```bash
+    wasm-pack build
+    ```
 
-This template is designed for compiling Rust libraries into WebAssembly and
-publishing the resulting package to NPM.
+2.  **Install dependencies (依存関係のインストール)**
+    ```bash
+    cd www
+    npm install
+    ```
 
-Be sure to check out [other `wasm-pack` tutorials online][tutorials] for other
-templates and usages of `wasm-pack`.
+3.  **Start the local server (サーバー起動)**
+    ```bash
+    npm run start
+    ```
 
-[tutorials]: https://rustwasm.github.io/docs/wasm-pack/tutorials/index.html
-[template-docs]: https://rustwasm.github.io/docs/wasm-pack/tutorials/npm-browser-packages/index.html
+4.  **Open in browser (ブラウザで確認)**
+    Access `http://localhost:8080`
 
-## 🚴 Usage
+## 📝 License
 
-### 🐑 Use `cargo generate` to Clone this Template
-
-[Learn more about `cargo generate` here.](https://github.com/ashleygwilliams/cargo-generate)
-
-```
-cargo generate --git https://github.com/rustwasm/wasm-pack-template.git --name my-project
-cd my-project
-```
-
-### 🛠️ Build with `wasm-pack build`
-
-```
-wasm-pack build
-```
-
-### 🔬 Test in Headless Browsers with `wasm-pack test`
-
-```
-wasm-pack test --headless --firefox
-```
-
-### 🎁 Publish to NPM with `wasm-pack publish`
-
-```
-wasm-pack publish
-```
-
-## 🔋 Batteries Included
-
-* [`wasm-bindgen`](https://github.com/rustwasm/wasm-bindgen) for communicating
-  between WebAssembly and JavaScript.
-* [`console_error_panic_hook`](https://github.com/rustwasm/console_error_panic_hook)
-  for logging panic messages to the developer console.
-* `LICENSE-APACHE` and `LICENSE-MIT`: most Rust projects are licensed this way, so these are included for you
-
-## License
-
-Licensed under either of
-
-* Apache License, Version 2.0, ([LICENSE-APACHE](LICENSE-APACHE) or http://www.apache.org/licenses/LICENSE-2.0)
-* MIT license ([LICENSE-MIT](LICENSE-MIT) or http://opensource.org/licenses/MIT)
-
-at your option.
-
-### Contribution
-
-Unless you explicitly state otherwise, any contribution intentionally
-submitted for inclusion in the work by you, as defined in the Apache-2.0
-license, shall be dual licensed as above, without any additional terms or
-conditions.
+This project is licensed under the MIT License.
